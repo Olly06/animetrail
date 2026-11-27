@@ -48,7 +48,7 @@ const AST = (() => {
     clientId: '',         // Client ID dell'app registrata su MAL
     base: 'https://www.animesaturn.net',
     baseWorld: 'https://www.animeworld.ac',
-    baseUnity: 'https://www.animeunity.co',
+    baseUnity: 'https://www.animeunity.cx',
     searchSite: 'saturn', // sito preferito per cercare gli anime: 'saturn' | 'world' | 'unity'
   });
 
@@ -139,7 +139,7 @@ const AST = (() => {
     const site = SEARCH_SITE_NAMES[settings.searchSite] ? settings.searchSite : 'saturn';
     const base = trimBase(settings[BASE_KEYS[site]] || DEFAULT_SETTINGS[BASE_KEYS[site]]);
     if (site === 'world') return `${base}/search?keyword=${q}`;
-    if (site === 'unity') return `${base}/archivio?title=${q}`;
+    if (site === 'unity') return `${base}/archive?query=${q}`;
     return `${base}/filter?key=${q}`;
   }
 
